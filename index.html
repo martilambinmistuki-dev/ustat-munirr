@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hari Ustat Munir</title>
+  <style>
+    :root {
+      --bg-1: #fff3d6;
+      --bg-2: #ffd8a8;
+      --card: #ffffff;
+      --accent: #ff5722;
+      --accent-dark: #c43100;
+      --text: #241914;
+      --muted: #695348;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--bg-1), var(--bg-2));
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .emoji-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .falling-emoji {
+      position: absolute;
+      top: -45px;
+      font-size: 24px;
+      animation: dropSpin linear forwards;
+      user-select: none;
+    }
+
+    @keyframes dropSpin {
+      0% {
+        transform: translateY(-45px) rotate(0deg) scale(0.9);
+        opacity: 0;
+      }
+      15% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(112vh) rotate(540deg) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px) rotate(-1deg); }
+      75% { transform: translateX(6px) rotate(1deg); }
+    }
+
+    .shake-now {
+      animation: shake 0.35s ease;
+    }
+
+    .card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border-radius: 24px;
+      padding: 26px 22px;
+      box-shadow: 0 18px 42px rgba(196, 49, 0, 0.16);
+      text-align: center;
+      border: 2px solid #ffe4c2;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #fff0db;
+      color: var(--accent-dark);
+      font-weight: 800;
+      font-size: 12px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      letter-spacing: 0.4px;
+    }
+
+    h1 {
+      font-size: 23px;
+      line-height: 1.3;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    p.desc {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .tease-box {
+      min-height: 24px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      margin-bottom: 12px;
+    }
+
+    .btn-area {
+      position: relative;
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      border-radius: 14px;
+      padding: 12px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.16s ease, background 0.2s ease, opacity 0.2s ease;
+    }
+
+    button:active {
+      transform: scale(0.96);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(255, 87, 34, 0.28);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn-ghost {
+      background: #fff1e0;
+      color: var(--text);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .option-btn {
+      background: #fff8ee;
+      color: var(--text);
+      border: 1.5px solid #ffd5a6;
+      padding: 12px 10px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .option-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1.5px solid #f0c99d;
+      font-size: 14px;
+      margin-bottom: 14px;
+      outline: none;
+      color: var(--text);
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--accent);
+    }
+
+    .annoy-box {
+      background: #fff5ea;
+      border: 1.5px solid #ffc994;
+      border-radius: 18px;
+      padding: 18px 14px;
+      margin-bottom: 18px;
+    }
+
+    .annoy-percent {
+      font-size: 36px;
+      font-weight: 900;
+      color: var(--accent-dark);
+      margin-bottom: 6px;
+    }
+
+    .annoy-caption {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 14px;
+      min-height: 22px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .polaroid {
+      background: #fff;
+      border: 1.5px solid #f0d7bd;
+      border-radius: 18px;
+      padding: 12px 12px 16px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+      margin-bottom: 16px;
+    }
+
+    .photo-frame {
+      width: 100%;
+      aspect-ratio: 4 / 4.4;
+      border-radius: 14px;
+      overflow: hidden;
+      background: linear-gradient(160deg, #ffe3c2, #fff6ea);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .fallback-art {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      color: var(--accent-dark);
+      gap: 8px;
+    }
+
+    .fallback-art .big-icon {
+      font-size: 52px;
+    }
+
+    .polaroid-caption {
+      margin-top: 12px;
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .summary-box {
+      text-align: left;
+      background: #fff8ef;
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--text);
+      margin-bottom: 16px;
+      border: 1px dashed #f5bc82;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="emoji-layer" id="emojiLayer"></div>
+
+  <main class="card" id="mainCard">
+    <!-- STEP 1: TOMBOL NGESELIN -->
+    <section id="step1">
+      <div class="badge">HARI SPECIAL &bull; USTAT MUNIR</div>
+      <h1>Halo Ustat Munir yang paling ngeselin &#128520;</h1>
+      <p class="desc">
+        Ada laporan resmi khusus buat Ustat Munir. Coba klik tombol di bawah kalau nggak kepencet angin! &#128540;
+      </p>
+      <div class="tease-box" id="teaseText">Ayo klik kalau keburu!</div>
+      <div class="btn-area" id="dodgeArea">
+        <button class="btn-primary" id="dodgeBtn" type="button">Masuk Laporan</button>
+      </div>
+    </section>
+
+    <!-- STEP 2: SUDAH ADZAN BELUM -->
+    <section id="step2" class="hidden">
+      <div class="badge">CEK KEADAAN 1 DARI 3</div>
+      <h1>Udah adzan belum, Ustat Munir? &#128371;</h1>
+      <p class="desc">
+        Jangan pura-pura nggak denger suara adzan gara-gara keasyikan mode ngeselin ya.
+      </p>
+      <div class="options-grid">
+        <button class="option-btn" type="button" onclick="pickAdzan('Udah adzan dong &#128077;', this)">Udah adzan &#128077;</button>
+        <button class="option-btn" type="button" onclick="pickAdzan('Belum adzan nih &#9203;', this)">Belum adzan &#9203;</button>
+        <button class="option-btn" type="button" onclick="pickAdzan('Baru mau siap-siap &#128694;', this)">Mau siap-siap &#128694;</button>
+        <button class="option-btn" type="button" onclick="pickAdzan('Samar-samar kedengeran &#129300;', this)">Samar-samar &#129300;</button>
+      </div>
+      <button class="btn-primary" id="nextFromAdzan" type="button" onclick="goStep(3)" disabled style="opacity:0.5;width:100%;">
+        Lanjut tanya mandi &rarr;
+      </button>
+    </section>
+
+    <!-- STEP 3: SUDAH MANDI BELUM -->
+    <section id="step3" class="hidden">
+      <div class="badge">CEK KEADAAN 2 DARI 3</div>
+      <h1>Udah mandi apa belom? &#128705;</h1>
+      <p class="desc">
+        Jujur aja, jangan bilang udah mandi kalau airnya cuma buat cuci muka doang! &#128548;
+      </p>
+      <div class="options-grid">
+        <button class="option-btn" type="button" onclick="pickBath('Udah mandi, wangi pol &#129532;', this)">Udah mandi &#129532;</button>
+        <button class="option-btn" type="button" onclick="pickBath('Belom, masih mager &#128580;', this)">Belom mandi &#128580;</button>
+        <button class="option-btn" type="button" onclick="pickBath('Cuci muka doang tadi &#128540;', this)">Cuci muka doang &#128540;</button>
+        <button class="option-btn" type="button" onclick="pickBath('Nanti sore aja sekalian &#128527;', this)">Nanti sore &#128527;</button>
+      </div>
+      <input type="text" id="customBath" placeholder="Atau ketik alasan mandi versi Ustat Munir..." />
+      <button class="btn-primary" type="button" onclick="saveBath()" style="width:100%;">
+        Simpan &amp; Tanya Kabar &rarr;
+      </button>
+    </section>
+
+    <!-- STEP 4: BAGAIMANA KABARNYA -->
+    <section id="step4" class="hidden">
+      <div class="badge">CEK KEADAAN 3 DARI 3</div>
+      <h1>Bagaimana kabarnya, Ustat Munir? &#128527;</h1>
+      <p class="desc">
+        Sehat-sehat aja kan? Atau lagi nyari bahan buat ngeselin kawan sendiri?
+      </p>
+      <div class="options-grid">
+        <button class="option-btn" type="button" onclick="pickKabar('Sehat wal afiat, makin ngeselin &#128520;', this)">Sehat &amp; ngeselin &#128520;</button>
+        <button class="option-btn" type="button" onclick="pickKabar('Biasa aja, agak ngantuk &#128564;', this)">Agak ngantuk &#128564;</button>
+        <button class="option-btn" type="button" onclick="pickKabar('Lagi rame banyak cerita &#128516;', this)">Lagi rame &#128516;</button>
+        <button class="option-btn" type="button" onclick="pickKabar('Aman terkendali bos &#129305;', this)">Aman bos &#129305;</button>
+      </div>
+      <input type="text" id="customKabar" placeholder="Tulis kabar lengkap Ustat Munir di sini..." />
+      <button class="btn-primary" type="button" onclick="saveKabar()" style="width:100%;">
+        Ke Slide Paling Ngeselin &rarr;
+      </button>
+    </section>
+
+    <!-- STEP 5: SLIDE PALING NGESELIN SAMPAI 1000% -->
+    <section id="step5" class="hidden">
+      <div class="badge">MODE NGESELIN MAKSIMAL &bull; 1000%</div>
+      <h1>Geser sampai 1000%, Ustat Munir! &#128545;</h1>
+      <p class="desc">
+        Tarik slider-nya sampai mentok 1000% buat manggil hujan emot paling ngeselin sedunia!
+      </p>
+      <div class="annoy-box">
+        <div class="annoy-percent" id="annoyPercent">0%</div>
+        <div class="annoy-caption" id="annoyCaption">Masih kalem nih, geser lagi sampai ngeselin!</div>
+        <input type="range" id="annoySlider" min="0" max="1000" value="0" step="10" />
+      </div>
+      <button class="btn-primary" id="toFinalBtn" type="button" onclick="goStep(6)" disabled style="opacity:0.45;width:100%;">
+        Buka Kartu Ngeselin Ustat Munir &#128527;
+      </button>
+    </section>
+
+    <!-- STEP 6: KARTU PENUTUP + FOTO HELM -->
+    <section id="step6" class="hidden">
+      <div class="badge">HARI USTAT MUNIR &bull; 1000% NGESELIN</div>
+      <h1>Selamat Hari Ustat Munir! &#128540;</h1>
+      <p class="desc">
+        Sudah pakai helm siap tempur tapi kelakuannya tetep aja bikin geleng-geleng kepala. Ngeselinnya nggak pernah libur, tapi kalau nggak ada Ustat Munir hari-hari jadi kurang seru. Sehat terus ya kawan!
+      </p>
+
+      <div class="polaroid">
+        <div class="photo-frame">
+          <img
+            id="munirPhoto"
+            src="TEMPEL_LINK_FOTO_HELM_DI_SINI"
+            alt="Foto Ustat Munir Pakai Helm"
+            onload="spawnAnnoying(35)"
+            onerror="showFallbackArt()"
+          />
+          <div class="fallback-art" id="fallbackArt">
+            <div class="big-icon">&#129690;&#128540;&#128520;</div>
+            <strong>Ustat Munir Mode Helm</strong>
+            <span>Hujan emot ngeselin turun khusus buat kamu!</span>
+          </div>
+        </div>
+        <div class="polaroid-caption">Ustat Munir &bull; Level Ngeselin 1000% &#128545;</div>
+      </div>
+
+      <div class="summary-box" id="summaryBox"></div>
+
+      <button class="btn-ghost" type="button" onclick="spawnAnnoying(45)" style="width:100%;margin-bottom:10px;">
+        Hujan Emot Ngeselin Lagi &#128520;
+      </button>
+      <button class="btn-primary" type="button" onclick="location.reload()" style="width:100%;">
+        Ulangi Dari Awal &#128260;
+      </button>
+    </section>
+  </main>
+
+  <script>
+    const state = {
+      adzan: "-",
+      bath: "-",
+      kabar: "-"
+    };
+
+    let dodgeCount = 0;
+    const dodgeBtn = document.getElementById("dodgeBtn");
+    const dodgeArea = document.getElementById("dodgeArea");
+    const teaseText = document.getElementById("teaseText");
+
+    const teases = [
+      "Eits, nggak kena! Ustat Munir kurang gesit &#128540;",
+      "Hampir! Coba kejar lagi sebelum kabur jauh &#128520;",
+      "Sekali lagi nih, tombolnya lagi mode ngeselin &#128545;",
+      "Yaudah deh nyerah, masuk aja Ustat Munir &#128527;"
+    ];
+
+    function moveDodgeButton() {
+      if (dodgeCount >= 3) {
+        dodgeBtn.style.position = "static";
+        dodgeBtn.style.transform = "none";
+        dodgeBtn.innerHTML = "Yaudah Klik Aja Nih &#128540;";
+        teaseText.innerHTML = teases[3];
+        return;
+      }
+
+      const maxX = Math.max(0, dodgeArea.clientWidth - dodgeBtn.offsetWidth - 10);
+      const randX = Math.floor(Math.random() * (maxX + 1)) - maxX / 2;
+      const randY = dodgeCount % 2 === 0 ? -12 : 12;
+
+      dodgeBtn.style.position = "relative";
+      dodgeBtn.style.transform = `translate(${randX}px, ${randY}px)`;
+      teaseText.innerHTML = teases[dodgeCount];
+      dodgeCount++;
+    }
+
+    dodgeBtn.addEventListener("mouseenter", () => {
+      if (dodgeCount < 3) moveDodgeButton();
+    });
+
+    dodgeBtn.addEventListener("click", () => {
+      if (dodgeCount < 3) {
+        moveDodgeButton();
+      } else {
+        goStep(2);
+      }
+    });
+
+    function goStep(stepNum) {
+      for (let i = 1; i <= 6; i++) {
+        document.getElementById("step" + i).classList.add("hidden");
+      }
+      document.getElementById("step" + stepNum).classList.remove("hidden");
+
+      if (stepNum === 5) {
+        spawnAnnoying(12);
+      }
+      if (stepNum === 6) {
+        renderSummary();
+        spawnAnnoying(45);
+      }
+    }
+
+    function pickAdzan(value, btn) {
+      state.adzan = value;
+      markActive(btn);
+      const nextBtn = document.getElementById("nextFromAdzan");
+      nextBtn.disabled = false;
+      nextBtn.style.opacity = "1";
+    }
+
+    function pickBath(value, btn) {
+      state.bath = value;
+      document.getElementById("customBath").value = value;
+      markActive(btn);
+    }
+
+    function saveBath() {
+      const custom = document.getElementById("customBath").value.trim();
+      if (custom) state.bath = custom;
+      if (state.bath === "-") state.bath = "Dirahasiakan Ustat Munir";
+      goStep(4);
+    }
+
+    function pickKabar(value, btn) {
+      state.kabar = value;
+      document.getElementById("customKabar").value = value;
+      markActive(btn);
+    }
+
+    function saveKabar() {
+      const custom = document.getElementById("customKabar").value.trim();
+      if (custom) state.kabar = custom;
+      if (state.kabar === "-") state.kabar = "Tetap ngeselin seperti biasa";
+      goStep(5);
+    }
+
+    function markActive(btn) {
+      const parent = btn.parentElement;
+      parent.querySelectorAll(".option-btn").forEach((el) => el.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    const annoySlider = document.getElementById("annoySlider");
+    const annoyPercent = document.getElementById("annoyPercent");
+    const annoyCaption = document.getElementById("annoyCaption");
+    const toFinalBtn = document.getElementById("toFinalBtn");
+    const mainCard = document.getElementById("mainCard");
+
+    annoySlider.addEventListener("input", () => {
+      const val = Number(annoySlider.value);
+      annoyPercent.textContent = `${val}%`;
+
+      if (val < 200) {
+        annoyCaption.innerHTML = "Masih pemanasan nih, geser lagi sampai ngeselin! &#128540;";
+      } else if (val < 500) {
+        annoyCaption.innerHTML = "Mulai kerasa ngeselinnya, emot mulai turun! &#128527;";
+        spawnAnnoying(5);
+      } else if (val < 800) {
+        annoyCaption.innerHTML = "Waduh makin ngeselin nih Ustat Munir! &#128548;";
+        spawnAnnoying(8);
+        triggerShake();
+      } else if (val < 1000) {
+        annoyCaption.innerHTML = "Dikit lagi 1000%! Jangan dilepas! &#128520;";
+        spawnAnnoying(12);
+        triggerShake();
+      } else {
+        annoyCaption.innerHTML = "1000% MENTOK! Hujan emot paling ngeselin aktif! &#128545;&#128520;";
+        spawnAnnoying(38);
+        triggerShake();
+        toFinalBtn.disabled = false;
+        toFinalBtn.style.opacity = "1";
+      }
+    });
+
+    function triggerShake() {
+      mainCard.classList.remove("shake-now");
+      void mainCard.offsetWidth;
+      mainCard.classList.add("shake-now");
+    }
+
+    function showFallbackArt() {
+      document.getElementById("munirPhoto").style.display = "none";
+      document.getElementById("fallbackArt").style.display = "flex";
+    }
+
+    function renderSummary() {
+      document.getElementById("summaryBox").innerHTML = `
+        <strong>Catatan Resmi Ustat Munir:</strong><br/>
+        &bull; Status adzan: <b>${escapeHtml(state.adzan)}</b><br/>
+        &bull; Status mandi: <b>${escapeHtml(state.bath)}</b><br/>
+        &bull; Kabar hari ini: <b>${escapeHtml(state.kabar)}</b><br/>
+        &bull; Level ngeselin: <b>1000% + Hujan Emot Ngeselin</b>
+      `;
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    const annoyingEmojis = [
+      "\u{1F61C}",
+      "\u{1F608}",
+      "\u{1F624}",
+      "\u{1F621}",
+      "\u{1F60F}",
+      "\u{1F644}",
+      "\u{1F92A}"
+    ];
+    const emojiLayer = document.getElementById("emojiLayer");
+
+    function spawnAnnoying(count = 20) {
+      for (let i = 0; i < count; i++) {
+        setTimeout(() => {
+          const el = document.createElement("span");
+          el.className = "falling-emoji";
+          el.textContent = annoyingEmojis[Math.floor(Math.random() * annoyingEmojis.length)];
+          el.style.left = Math.random() * 100 + "vw";
+          el.style.fontSize = 20 + Math.random() * 16 + "px";
+          const duration = 2.4 + Math.random() * 2.2;
+          el.style.animationDuration = duration + "s";
+          emojiLayer.appendChild(el);
+
+          setTimeout(() => {
+            el.remove();
+          }, duration * 1000);
+        }, i * 50);
+      }
+    }
+  </script>
+</body>
+</html>
